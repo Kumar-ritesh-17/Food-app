@@ -1,5 +1,6 @@
 import express from "express";
 import multer from "multer";
+import { addFood } from "../controllers/foodController.js";
 
 const router = express.Router();
 
@@ -13,7 +14,7 @@ const storage = multer.diskStorage({
 })
 const upload = multer({storage});
 
-router.post();
+router.post("/add",upload.single("image"),addFood);
 
 export default router;
 
