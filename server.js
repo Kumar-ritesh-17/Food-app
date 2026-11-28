@@ -12,6 +12,7 @@ app.get("/",(req,res)=>{
 
 app.use(express.json());
 app.use("/api/food",router)
+app.use("/images",express.static("uploads"))
 try {
     await connectDB();
     app.listen(PORT,()=>{
